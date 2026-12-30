@@ -173,7 +173,7 @@ add(new T.SphereGeometry(.13,20,16),skin,0,0,0,head);add(new T.SphereGeometry(.1
 const limb=(r,l,m,x,y,p)=>{const o=new T.Group();o.position.set(x,y,0);p.add(o);add(new T.CapsuleGeometry(r,l,4,10),m,0,-l/2-r*.5,0,o);return o};
 const legs=[-.1,.1].map(x=>{const t=limb(.085,.32,pants,x,0,hips),k=limb(.068,.32,pants,0,-.43,t);soft(.07,.05,.13,hairM,0,-.43,.05,k);return[t,k]});
 const arms=[-.25,.25].map(x=>{const t=limb(.058,.22,shirt,x,.52,hips),k=limb(.046,.22,skin,0,-.29,t);return[t,k]});
-function pose(k,w,on_){legs.forEach(([t,f],i)=>{const a=w+i*PI;t.rotation.x=U.lerp(M.sin(a)*.6*on_,-1.45,k);f.rotation.x=U.lerp(M.max(0,-M.sin(a+1))*.9*on_,1.4*k)});
+function pose(k,w,on_){legs.forEach(([t,f],i)=>{const a=w+i*PI;t.rotation.x=U.lerp(M.sin(a)*.6*on_,-1.45,k);f.rotation.x=U.lerp(M.max(0,-M.sin(a+1))*.9*on_,1.4)});
 arms.forEach(([t,f],i)=>{t.rotation.x=U.lerp(-M.sin(w+i*PI)*.5*on_,-.62,k);f.rotation.x=U.lerp(0,-.8,k)})}
 const SEAT=new V(-.42,.14,-.1),DOOR=new V(-1.75,0,.2),qe=new T.Euler(0,0,0,'YXZ');man.position.copy(SEAT);
 let inside=1,anim=-1,adir=0,cam=0,lx=0,ly=0,wp=0,nr=false,drag=null;
@@ -182,7 +182,7 @@ function actor(dt,G,Bk,St){
 if(anim>=0){anim+=dt/1.3;const t=M.min(anim,1),k=U.smoothstep(adir>0?t:1-t,.1,.9);man.position.lerpVectors(DOOR,SEAT,k);pose(k,0,0);door.rotation.y=M.max(0,M.min(1,t*4,(1-t)*4))*1.15;
 if(anim>=1){anim=-1;inside=adir>0?1:0;if(!inside){S.attach(man);man.rotation.set(0,yaw,0)}}}
 else if(inside)pose(1,0,0);
-else{const sp=(G-Bk*.6)*3.5,q=man.position;q.y=0;man.rotation.y+=St*dt*2.6;wp+=sp*dt*2.8;
+else{const sp=(G-Bk*.6)*3.5,q=man.position;man.rotation.y+=St*dt*2.6;wp+=sp*dt*2.8;
 q.x+=M.sin(man.rotation.y)*sp*dt;q.z+=M.cos(man.rotation.y)*sp*dt;
 const l=jeep.worldToLocal(q.clone()),e=M.hypot(l.x/1.5,l.z/2.7);if(e<1&&e>0){l.x/=e;l.z/=e;jeep.localToWorld(l);q.x=l.x;q.z=l.z}
 for(const[ox,oz,r]of obst){const d=M.hypot(q.x-ox,q.z-oz),m_=r+.3;if(d<m_&&d){q.x=ox+(q.x-ox)/d*m_;q.z=oz+(q.z-oz)/d*m_}}
